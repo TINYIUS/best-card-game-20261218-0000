@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonpetal — Duel of Paper Lanterns</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="stars"></div>
+  <div class="hills hill-far"></div>
+  <div class="hills hill-near"></div>
+  <div id="petals"></div>
+</div>
+
+<main id="stage" aria-label="Moonpetal card duel">
+  <!-- Rival strip -->
+  <section id="rival-zone" class="zone">
+    <div id="rival-portrait" class="portrait rival" title="Rival"></div>
+    <div class="hero-plate rival-plate">
+      <div class="hero-name" id="rival-name">Madame Vesper</div>
+      <div class="hero-title" id="rival-title">Keeper of the Ninth Lantern</div>
+      <div class="hp-row">
+        <span class="hp-heart" aria-hidden="true"></span>
+        <span class="hp-num" id="rival-hp">28</span>
+        <div class="hp-bar"><div id="rival-hp-fill" class="hp-fill rival-fill"></div></div>
+        <span class="deck-count" id="rival-deck" title="Cards left in rival deck"></span>
+      </div>
+    </div>
+    <div id="rival-hand" class="rival-hand" aria-label="Rival hand"></div>
+    <div id="rival-ember" class="ember rival-ember" aria-label="Rival ember"></div>
+  </section>
+
+  <!-- Rival board -->
+  <section id="rival-board" class="board rival-board" aria-label="Rival creatures"></section>
+
+  <!-- Middle ribbon -->
+  <section id="ribbon">
+    <div id="turn-banner">Your turn</div>
+    <div id="message" role="status" aria-live="polite">Play a card, then send your creatures to strike.</div>
+    <div id="score-plate">
+      <span class="score-label">SCORE</span>
+      <span id="score-num">0</span>
+      <span id="round-label">Round 1</span>
+    </div>
+  </section>
+
+  <!-- Player board -->
+  <section id="player-board" class="board player-board" aria-label="Your creatures"></section>
+
+  <!-- Player strip -->
+  <section id="player-zone" class="zone">
+    <div id="player-portrait" class="portrait player" title="You"></div>
+    <div class="hero-plate player-plate">
+      <div class="hero-name">You, the Lantern-Bearer</div>
+      <div class="hero-title" id="player-subtitle">First duel of the festival</div>
+      <div class="hp-row">
+        <span class="hp-heart" aria-hidden="true"></span>
+        <span class="hp-num" id="player-hp">24</span>
+        <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div></div>
+        <span class="deck-count" id="player-deck" title="Cards left in your deck"></span>
+      </div>
+      <div id="player-ember" class="ember player-ember" aria-label="Your ember"></div>
+    </div>
+    <div id="hand" class="hand" aria-label="Your hand"></div>
+    <div id="controls">
+      <button id="end-turn" type="button">End Turn</button>
+      <button id="hint-btn" type="button" title="Show how to play">How to play</button>
+      <button id="sound-btn" type="button" title="Toggle sound">Sound on</button>
+    </div>
+  </section>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="banner" class="hidden" aria-hidden="true"></div>
+
+  <!-- Title / rival select -->
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-kicker">THE FESTIVAL OF PAPER LANTERNS</div>
+      <h1 class="game-title">MOONPETAL</h1>
+      <div class="title-sub">Duel of Paper Lanterns</div>
+      <p class="title-blurb">
+        Outplay three rival lantern-keepers. Spend <b>ember</b> to summon petal, tide, flame,
+        stone and star spirits; match suits in one turn for <b>Resonance</b> (+1/+1);
+        break through their <b>Guards</b> and dim their lantern to zero.
+      </p>
+      <div id="rival-select"></div>
+      <div class="title-keys">
+        <span><kbd>1</kbd>–<kbd>7</kbd> pick a card</span>
+        <span><kbd>Enter</kbd> play it</span>
+        <span><kbd>Tab</kbd> choose attacker</span>
+        <span><kbd>Space</kbd> end turn</span>
+        <span><kbd>Esc</kbd> cancel</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help -->
+  <section id="help-screen" class="overlay hidden">
+    <div class="title-card help-card">
+      <h2>How to play</h2>
+      <ul class="help-list">
+        <li><b>Ember</b> refills and grows by one each round (up to 8). Cards cost ember, shown top-left.</li>
+        <li>Click a card in hand to play it. Creatures wait a turn before attacking unless they have <b>Swift</b>.</li>
+        <li>Click a glowing creature, then click an enemy creature or the rival portrait to attack. <b>Guard</b> creatures must be attacked first.</li>
+        <li>Play two cards of the same suit in one turn and the second gains <b>Resonance +1/+1</b>.</li>
+        <li><b>Bloom</b> heals you, <b>Spark</b> burns the rival, <b>Ward</b> blocks the first damage, <b>Thorns</b> bites attackers back.</li>
+        <li>Spells with a target: click the spell, then click its target. Reduce the rival to 0 life to win.</li>
+      </ul>
+      <button id="help-close" type="button" class="big-btn">Back to the duel</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-kicker" class="title-kicker">THE LANTERNS DECIDE</div>
+      <h2 id="end-title">Victory</h2>
+      <div id="end-stars" aria-label="Stars earned"></div>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div class="end-buttons">
+        <button id="end-next" type="button" class="big-btn">Next rival</button>
+        <button id="end-again" type="button" class="big-btn ghost">Rematch</button>
+        <button id="end-menu" type="button" class="big-btn ghost">Title screen</button>
+      </div>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
